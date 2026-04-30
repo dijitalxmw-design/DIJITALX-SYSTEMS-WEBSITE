@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DijitalX Systems — Branding. Marketing. Web.</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --orange: #FF6A00;
+    --orange-bright: #FF8C00;
+    --orange-glow: rgba(255,106,0,0.18);
+    --orange-dim: rgba(255,106,0,0.08);
+    --bg: #040608;
+    --bg2: #07090D;
+    --bg3: #0B0E15;
+    --line: rgba(255,106,0,0.15);
+    --line2: rgba(255,255,255,0.04);
+    --text: #E8EAF0;
+    --text2: #8A8FA0;
+    --text3: #555A6A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRID OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line2) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(4,6,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo-zone {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-placeholder {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+    background: var(--orange-dim);
+    flex-shrink: 0;
+  }
+
+  .logo-placeholder span {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+
+  .logo-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 2px;
+  }
+
+  .logo-text span { color: var(--orange); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  nav a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--orange);
+    transition: width 0.3s;
+  }
+
+  nav a:hover { color: var(--orange); }
+  nav a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange) !important;
+    border: 1px solid var(--orange);
+    padding: 8px 20px;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    background: var(--orange-dim);
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--orange) !important;
+    color: #000 !important;
+  }
+
+  .nav-cta::after { display: none; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 5% 80px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-eyebrow::before { content: '[ '; }
+  .hero-eyebrow::after { content: ' ]'; }
+
+  .hero-h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(38px, 6vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-h1 .accent { color: var(--orange); }
+
+  .hero-h1 .line2 {
+    display: block;
+    color: var(--text2);
+    font-size: 0.65em;
+    font-weight: 400;
+    letter-spacing: 8px;
+    margin-top: 8px;
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text2);
+    margin: 24px auto 44px;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #000;
+    background: var(--orange);
+    border: none;
+    padding: 14px 36px;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--orange-bright); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 14px 36px;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* Hero scanner line */
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    animation: scan 4s ease-in-out infinite;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  @keyframes scan {
+    0% { top: 20%; }
+    50% { top: 80%; }
+    100% { top: 20%; }
+  }
+
+  /* Radial glow behind hero text */
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,106,0,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-label::before { content: '// '; }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(26px, 3.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-title .accent { color: var(--orange); }
+
+  .section-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text2);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    padding: 110px 5%;
+    background: var(--bg2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 70px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover { background: var(--bg3); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--orange);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+    background: var(--orange-dim);
+    font-size: 22px;
+  }
+
+  .service-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .service-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    padding: 20px 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0 40px;
+    color: var(--text3);
+    border-right: 1px solid var(--line);
+  }
+
+  .marquee-item.hi { color: var(--orange); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── ABOUT / WHY ─── */
+  #about {
+    padding: 120px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 420px;
+  }
+
+  .about-box {
+    position: absolute;
+    border: 1px solid var(--line);
+    background: var(--bg2);
+  }
+
+  .about-box.main {
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-box.accent1 {
+    width: 120px; height: 120px;
+    top: -20px; right: -20px;
+    border-color: var(--orange);
+    background: var(--orange-dim);
+  }
+
+  .about-box.accent2 {
+    width: 60px; height: 60px;
+    bottom: -10px; left: -10px;
+    border-color: var(--orange);
+    background: var(--orange-dim);
+  }
+
+  .about-inner {
+    text-align: center;
+    padding: 40px;
+  }
+
+  .about-stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .about-stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-top: 8px;
+  }
+
+  .about-content .section-sub { margin-bottom: 36px; }
+
+  .about-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .about-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16px;
+    color: var(--text2);
+  }
+
+  .about-list li::before {
+    content: '';
+    width: 18px; height: 1px;
+    background: var(--orange);
+    flex-shrink: 0;
+  }
+
+  /* ─── PROCESS ─── */
+  #process {
+    padding: 110px 5%;
+    background: var(--bg2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+
+  #process .section-label,
+  #process .section-title,
+  #process .section-sub { text-align: center; margin-left: auto; margin-right: auto; }
+
+  #process .section-sub { margin-bottom: 70px; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    opacity: 0.4;
+  }
+
+  .process-step {
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .step-num {
+    width: 72px; height: 72px;
+    border: 1px solid var(--orange);
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--orange);
+    background: var(--bg2);
+    clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* ─── PORTFOLIO ─── */
+  #portfolio {
+    padding: 120px 5%;
+  }
+
+  .portfolio-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .port-card {
+    background: var(--bg2);
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .port-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.5s;
+  }
+
+  .port-card:hover .port-bg { transform: scale(1.06); }
+
+  .port-bg-1 { background: linear-gradient(135deg, #0B0E15 0%, #1A0A00 100%); }
+  .port-bg-2 { background: linear-gradient(135deg, #0A0D14 0%, #001A12 100%); }
+  .port-bg-3 { background: linear-gradient(135deg, #0B0A14 0%, #0A001A 100%); }
+  .port-bg-4 { background: linear-gradient(135deg, #140A00 0%, #0B0E15 100%); }
+  .port-bg-5 { background: linear-gradient(135deg, #001A18 0%, #0B0E15 100%); }
+  .port-bg-6 { background: linear-gradient(135deg, #10080A 0%, #0B0E15 100%); }
+
+  .port-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image:
+      repeating-linear-gradient(45deg, var(--orange) 0, var(--orange) 1px, transparent 0, transparent 50%);
+    background-size: 12px 12px;
+  }
+
+  .port-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(4,6,8,0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .port-card:hover .port-overlay { opacity: 1; }
+
+  .port-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .port-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .port-label {
+    position: absolute;
+    bottom: 20px; left: 20px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+
+  .port-card:hover .port-label { opacity: 0; }
+
+  /* ─── STATS STRIP ─── */
+  #stats {
+    padding: 80px 5%;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .stat-item {
+    background: var(--bg);
+    padding: 44px 36px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    padding: 120px 5%;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  #testimonials .section-label,
+  #testimonials .section-title { text-align: center; }
+
+  #testimonials .section-title { margin-bottom: 56px; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .testi-card {
+    background: var(--bg2);
+    padding: 40px 32px;
+    position: relative;
+  }
+
+  .testi-card::before {
+    content: '"';
+    font-family: 'Orbitron', monospace;
+    font-size: 80px;
+    color: var(--orange);
+    opacity: 0.15;
+    position: absolute;
+    top: 16px; left: 24px;
+    line-height: 1;
+  }
+
+  .testi-text {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border: 1px solid var(--orange);
+    clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+    background: var(--orange-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .testi-role {
+    font-size: 13px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  /* ─── CTA ─── */
+  #cta {
+    padding: 140px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,106,0,0.09) 0%, transparent 65%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  #cta .section-label { text-align: center; }
+
+  .cta-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(32px, 4vw, 58px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .cta-title .accent { color: var(--orange); }
+
+  .cta-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text2);
+    max-width: 480px;
+    margin: 0 auto 44px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 64px 5% 36px;
+    background: var(--bg);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand .logo-zone { margin-bottom: 20px; }
+
+  .footer-tagline {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text3);
+    line-height: 1.8;
+    max-width: 280px;
+    margin-bottom: 24px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--text3);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    clip-path: polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+  }
+
+  .social-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+  .footer-col h4 {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li {
+    margin-bottom: 12px;
+  }
+
+  .footer-col a {
+    font-size: 14px;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  .footer-copy span { color: var(--orange); }
+
+  .footer-legal {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer-legal a {
+    font-size: 12px;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-legal a:hover { color: var(--orange); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .services-header,
+    .services-grid,
+    #about,
+    .process-steps,
+    .portfolio-grid,
+    .stats-grid,
+    .testimonials-grid,
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .portfolio-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .about-visual { height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-zone">
+    <!-- LOGO PLACEMENT: Replace the .logo-placeholder div with your actual <img> logo -->
+    <img src="dijitalx.png" height="200px" alt="DijitalX Systems">
+    </div>
+    <!--div class="logo-text">Dijital<span>X</span></!-->
+  </div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="scan-line"></div>
+  <p class="hero-eyebrow">Branding · Marketing · Web Development</p>
+  <h1 class="hero-h1">
+    <span class="accent">Dijital</span>X<br>
+    <span class="line2">Systems</span>
+  </h1>
+  <p class="hero-sub">We build bold brands, sharp marketing, and cutting-edge digital experiences for businesses ready to dominate.</p>
+  <div class="hero-btns">
+    <a href="#portfolio" class="btn-primary">See Our Work</a>
+    <a href="#contact" class="btn-ghost">Start a Project</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item hi">Branding</span>
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item hi">Digital Marketing</span>
+    <span class="marquee-item">UI / UX Design</span>
+    <span class="marquee-item hi">SEO Strategy</span>
+    <span class="marquee-item">Brand Identity</span>
+    <span class="marquee-item hi">Social Media</span>
+    <span class="marquee-item">Content Creation</span>
+    <span class="marquee-item hi">E-Commerce</span>
+    <span class="marquee-item">Growth Hacking</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item hi">Branding</span>
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item hi">Digital Marketing</span>
+    <span class="marquee-item">UI / UX Design</span>
+    <span class="marquee-item hi">SEO Strategy</span>
+    <span class="marquee-item">Brand Identity</span>
+    <span class="marquee-item hi">Social Media</span>
+    <span class="marquee-item">Content Creation</span>
+    <span class="marquee-item hi">E-Commerce</span>
+    <span class="marquee-item">Growth Hacking</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Full-Spectrum<br><span class="accent">Digital Power</span></h2>
+    </div>
+    <p class="section-sub">From the spark of a brand concept to the precision of a high-converting website, we engineer digital success end to end.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <p class="service-num">01</p>
+      <div class="service-icon">🎨</div>
+      <h3 class="service-name">Brand Identity</h3>
+      <p class="service-desc">Logos, visual systems, and brand guidelines that make you unmistakable. We craft identities that command attention and build trust.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <div class="service-icon">🌐</div>
+      <h3 class="service-name">Web Development</h3>
+      <p class="service-desc">Custom websites and web apps engineered for speed, UX, and conversions. From landing pages to full-stack platforms.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <div class="service-icon">📡</div>
+      <h3 class="service-name">Digital Marketing</h3>
+      <p class="service-desc">Data-driven campaigns across paid, organic, and social channels. We turn clicks into customers and budgets into ROI.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">04</p>
+      <div class="service-icon">🔍</div>
+      <h3 class="service-name">SEO & Content</h3>
+      <p class="service-desc">Dominate search rankings with strategic content, technical SEO, and authority-building tactics that last.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">05</p>
+      <div class="service-icon">📱</div>
+      <h3 class="service-name">Social Media</h3>
+      <p class="service-desc">Platform strategy, content calendars, community management, and paid social to grow your presence and fanbase.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">06</p>
+      <div class="service-icon">🛒</div>
+      <h3 class="service-name">E-Commerce</h3>
+      <p class="service-desc">High-converting online stores built on Shopify, WooCommerce, and custom stacks — optimised to sell more, effortlessly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-box main">
+      <div class="about-inner">
+        <!-- LOGO PLACEMENT: Also replace the "DX" text here with your logo image if desired -->
+        <div style="font-family:'Orbitron',monospace;font-size:80px;font-weight:900;color:var(--orange);opacity:0.15;line-height:1;">DX</div>
+        <div class="about-stat-num">150+</div>
+        <div class="about-stat-label">Projects Delivered</div>
+      </div>
+    </div>
+    <div class="about-box accent1"></div>
+    <div class="about-box accent2"></div>
+  </div>
+  <div class="about-content reveal">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">Built for the<br><span class="accent">Digital Frontier</span></h2>
+    <p class="section-sub" style="margin-bottom:36px;">DijitalX Systems is a Malawi-based digital agency with a global mindset. We combine bold creative thinking with technical precision to help brands grow in an increasingly competitive digital landscape.</p>
+    <ul class="about-list">
+      <li>Strategic brand thinking, not just pretty logos</li>
+      <li>Code that performs — fast, secure, scalable</li>
+      <li>Marketing that delivers measurable results</li>
+      <li>Dedicated team, transparent process</li>
+      <li>From startups to enterprise — we scale with you</li>
+    </ul>
+    <br />
+    <a href="#contact" class="btn-primary" style="margin-top:8px;">Work With Us</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid reveal">
+    <div class="stat-item">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Brands Launched</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <p class="section-label reveal">How We Work</p>
+  <h2 class="section-title reveal">The <span class="accent">DijitalX</span> Process</h2>
+  <p class="section-sub reveal">A battle-tested four-phase approach that takes you from idea to live, measurable results.</p>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Discover</h3>
+      <p class="step-desc">Deep-dive into your business, goals, audience, and competitive landscape to build a clear strategic foundation.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Strategize</h3>
+      <p class="step-desc">We craft a bespoke roadmap — brand direction, tech stack, marketing channels — tailored to your objectives.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Execute</h3>
+      <p class="step-desc">Our team designs, builds, and launches with meticulous attention to quality, speed, and performance.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Grow</h3>
+      <p class="step-desc">Post-launch optimisation, analytics, and ongoing support to ensure continuous improvement and ROI.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header reveal">
+    <div>
+      <p class="section-label">Featured Work</p>
+      <h2 class="section-title">Results We're<br><span class="accent">Proud Of</span></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">View Full Portfolio</a>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="port-card">
+      <div class="port-bg port-bg-1">
+        <div class="port-pattern"></div>
+      </div>
+      <div class="port-label">NovaTech Rebrand</div>
+      <div class="port-overlay">
+        <p class="port-tag">Branding</p>
+        <p class="port-name">NovaTech Rebrand</p>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-bg port-bg-2">
+        <div class="port-pattern"></div>
+      </div>
+      <div class="port-label">EcoMart Store</div>
+      <div class="port-overlay">
+        <p class="port-tag">E-Commerce</p>
+        <p class="port-name">EcoMart Online Store</p>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-bg port-bg-3">
+        <div class="port-pattern"></div>
+      </div>
+      <div class="port-label">PulseMedia Campaign</div>
+      <div class="port-overlay">
+        <p class="port-tag">Digital Marketing</p>
+        <p class="port-name">PulseMedia Campaign</p>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-bg port-bg-4">
+        <div class="port-pattern"></div>
+      </div>
+      <div class="port-label">FinVault Web App</div>
+      <div class="port-overlay">
+        <p class="port-tag">Web Development</p>
+        <p class="port-name">FinVault Dashboard</p>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-bg port-bg-5">
+        <div class="port-pattern"></div>
+      </div>
+      <div class="port-label">AquaPure Identity</div>
+      <div class="port-overlay">
+        <p class="port-tag">Brand Identity</p>
+        <p class="port-name">AquaPure Identity</p>
+      </div>
+    </div>
+    <div class="port-card">
+      <div class="port-bg port-bg-6">
+        <div class="port-pattern"></div>
+      </div>
+      <div class="port-label">Zenith SEO Drive</div>
+      <div class="port-overlay">
+        <p class="port-tag">SEO & Content</p>
+        <p class="port-name">Zenith SEO Growth</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-label reveal">Client Stories</p>
+  <h2 class="section-title reveal">Trusted by <span class="accent">Forward-Thinkers</span></h2>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card">
+      <p class="testi-text">DijitalX completely transformed our online presence. The new website is stunning and our leads have tripled in three months. Exceptional team.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">TM</div>
+        <div>
+          <p class="testi-name">Tendai Moyo</p>
+          <p class="testi-role">CEO, NovaTech Ltd</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">From strategy to execution, the DijitalX team delivered beyond expectations. Our brand identity is now clear, powerful, and memorable.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AS</div>
+        <div>
+          <p class="testi-name">Amara Seko</p>
+          <p class="testi-role">Founder, AquaPure</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">Our social media reach grew by 400% within six months. The marketing campaigns are targeted, creative, and consistently drive real results.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JB</div>
+        <div>
+          <p class="testi-name">James Banda</p>
+          <p class="testi-role">CMO, PulseMedia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <p class="section-label reveal">Let's Build Something</p>
+  <h2 class="cta-title reveal">Ready to Go<br><span class="accent">Digital?</span></h2>
+  <p class="cta-sub reveal">Tell us your vision. We'll engineer the reality. Projects of all sizes — let's talk.</p>
+  <div class="hero-btns reveal" id="contact">
+    <a href="mailto:dijitalxsystems@gmail.com" class="btn-primary">Email Us Now</a>
+    <a href="tel:+265887600081" class="btn-ghost">Call Us</a>
+  </div>
+  <br><br>
+  <p style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--text3);letter-spacing:2px;">dijitalxsystems@gmail.com</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-zone">
+        <!-- LOGO PLACEMENT: Replace this div with your logo image in the footer too -->
+        <div class="logo-placeholder">
+          <span>DX</span>
+        </div>
+        <div class="logo-text">Dijital<span>X</span> Systems</div>
+      </div>
+      <p class="footer-tagline">We are a full-service digital agency specialising in branding, marketing, and web development. Based in Malawi, built for the world.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#">in</a>
+        <a class="social-btn" href="#">tw</a>
+        <a class="social-btn" href="#">fb</a>
+        <a class="social-btn" href="#">ig</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Brand Identity</a></li>
+        <li><a href="#services">Web Development</a></li>
+        <li><a href="#services">Digital Marketing</a></li>
+        <li><a href="#services">SEO & Content</a></li>
+        <li><a href="#services">Social Media</a></li>
+        <li><a href="#services">E-Commerce</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#portfolio">Our Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:dijitalxsystems.com">dijitalxsystems@gmail.com</a></li>
+        <li><a href="#">Salima, Malawi</a></li>
+        <li><a href="#">+265 887 600 081</a></li>
+        <li style="margin-top:16px;"><a href="#contact" style="color:var(--orange);">Start a Project →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <span>DijitalX Systems</span>. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Nav active state on scroll
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    document.querySelector('nav').style.background =
+      y > 40 ? 'rgba(4,6,8,0.97)' : 'rgba(4,6,8,0.85)';
+  });
+</script>
+</body>
+</html>
